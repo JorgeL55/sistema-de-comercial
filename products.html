@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        h2 { text-align: center; }
+        .producto {
+            background: #fff;
+            padding: 15px;
+            margin: 10px;
+            width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #aaa;
+            display: inline-block;
+            vertical-align: top;
+            text-align: center;
+        }
+        nav { background:#34495e; text-align:center; padding:8px; }
+    nav a { color:#fff; margin:0 8px; text-decoration:none; }
+
+        .producto img { width: 200px; height: 150px; border-radius: 5px; }
+        .btn { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; color: white; }
+        .btn-agregar { background: #0275d8; }
+        .btn-agregar:hover { background: #025aa5; }
+        .btn-eliminar { background: #d9534f; }
+        .btn-eliminar:hover { background: #c9302c; }
+        #carrito-link { display: block; text-align: center; margin-bottom: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+     <nav>
+    <a href="products.html">Productos</a> |
+    <a href="cart.html">Carrito</a> |
+    <a href="admin.html">Admin</a>
+    <a href="factura.html">Factura</a>
+    <a href="agregar_productos.html">agregar producto</a>
+    
+    
+  </nav>
+
+    <a href="cart.html" id="carrito-link">🛒 Ver Carrito</a>
+    <a href="agregar_productos.html"> agregar </a>
+
+    <h2>Productos Disponibles</h2>
+
+    <div id="productos"></div>
+
+<script>
+    // Inicializamos productos en localStorage si no existen
+    if(!localStorage.getItem("productos")) {
+        const productosIniciales = [
+            { nombre: "Mochila Azul", precio: 120, imagen: "mochila1.jpg" },
+            { nombre: "Mochila Negra", precio: 150, imagen: "mochila2.jpg" },
+            { nombre: "Mochila Roja", precio: 180, imagen: "mochila3.jpg" },
+            { nombre: "Mochila Verde", precio: 130, imagen: "mochila4.jpg" }
+        ];
+        localStorage.setItem("productos", JSON.stringify(productosIniciales));
+    }
+
+    let productos = JSON.parse(localStorage.getItem("productos"));
+    const cont = document.getElementById("productos");
+
+    function mostrarProductos() {
+        cont.innerHTML = "";
+        productos.forEach((p, i) => {
+            cont.innerHTML += `
+                <div class="producto">
+                    <img src="${p.imagen}" alt="${p.nombre}">
+                    <h3>${p.nombre}</h3>
+                    <p>Precio: Bs ${p.precio}</p>
+                    <button class="btn btn-agregar" onclick="agregarCarrito(${i})">Agregar al Carrito</button>
+                    <button class="btn btn-eliminar" onclick="eliminarProducto(${i})">Eliminar Producto</button>
+                </div>
+            `;
+        });
+    }
+
+    function agregarCarrito(i) {
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+        carrito.push(productos[i]);
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        alert(`"${productos[i].nombre}" agregado al carrito`);
+    }
+
+    function eliminarProducto(i) {
+        if(confirm(`¿Seguro que quieres eliminar "${productos[i].nombre}"?`)) {
+            productos.splice(i, 1); // eliminar del array
+            localStorage.setItem("productos", JSON.stringify(productos)); // guardar cambios en localStorage
+            mostrarProductos();
+        }
+    }
+
+    mostrarProductos();
+</script>
+
+</body>
+</html>

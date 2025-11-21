@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - Tienda Mochilas</title>
+  <style>
+
+
+ body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:0;}
+header{ background:#2c3e50; color:#fff; padding:12px; text-align:center;}
+nav{ padding:10px; text-align:center; background:#34495e;}
+nav a{ color:white; margin:0 8px; text-decoration:none;}
+nav{ padding:10px; text-align:center; background:#34495e;}
+nav a{ color:white; margin:0 8px; text-decoration:none;}
+.container{ max-width:1000px; margin:20px auto; padding:20px; background:white; border-radius:8px;}
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px;}
+.card{ background:#fff; padding:12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.08);}
+.card img{ width:100%; height:150px; object-fit:cover; border-radius:6px;}
+button{ background:#27ae60; color:white; padding:8px 12px; border:none; border-radius:6px; cursor:pointer;} </style>
+</head>
+<body>
+  <header><h1>Panel Administrador</h1></header>
+  <nav>
+    <a href="products.html">Productos</a> |
+    <a href="cart.html">Carrito</a> |
+    <a href="admin.html">Admin</a>
+    <a href="factura.html">Admin</a>
+  </nav>
+  <main class="container">
+    <h2>Inventario</h2>
+    <div id="inventario"></div>
+
+    <h2>Pedidos</h2>
+    <div id="pedidos"></div>
+  </main>
+
+  <script>
+    async function cargarInventario() {
+      const r = await fetch('/api/inventario');
+      const data = await r.json();
+      document.getElementById('inventario').innerHTML = data.map(i =>
+        `<div>${i.nombre} — Stock: ${i.cantidad}</div>`).join('');
+    }
+    async function cargarPedidos() {
+      const r = await fetch('/api/pedidos');
+      const data = await r.json();
+      document.getElementById('pedidos').innerHTML = data.map(p =>
+        `<div>Pedido ${p.id} — Cliente: ${p.cliente || 'Anónimo'} — Total: ${p.total} — Estado: ${p.estado}</div>`).join('');
+    }
+    cargarInventario(); cargarPedidos();
+  </script>
+</body>
+</html>

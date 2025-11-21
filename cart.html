@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito de Compras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .carrito-item {
+            background: #fff;
+            margin: 10px auto;
+            padding: 15px;
+            width: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        nav { background:#34495e; text-align:center; padding:8px; }
+    nav a { color:#fff; margin:0 8px; text-decoration:none; }
+
+        .carrito-item img {
+            width: 80px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .carrito-detalles {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            background: #0275d8;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #025aa5;
+        }
+
+        #total {
+            font-size: 20px;
+            text-align: right;
+            margin-right: 10%;
+            margin-top: 20px;
+        }
+
+        #botones {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #botones button {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+     <nav>
+    <a href="products.html">Productos</a> |
+    <a href="cart.html">Carrito</a> |
+    <a href="admin.html">Admin</a>
+    <a href="factura.html">Factura</a>
+    <a href="agregar_productos.html">agregar producto</a>
+    
+    
+  </nav>
+
+    <h2>🛒 Carrito de Compras</h2>
+
+    <div id="carrito"></div>
+    <div id="total"></div>
+
+    <div id="botones">
+        <button class="btn" onclick="imprimirCarrito()">🖨️ Imprimir Carrito</button>
+        <button class="btn" onclick="limpiarCarrito()">🗑️ Vaciar Carrito</button>
+    </div>
+
+<script>
+    // Ejemplo de productos en el carrito (simular localStorage)
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [
+        { nombre: "Mochila Azul", precio: 120, imagen: "mochila1.jpg" },
+        { nombre: "Mochila Negra", precio: 150, imagen: "mochila2.jpg" }
+    ];
+
+    function mostrarCarrito() {
+        const cont = document.getElementById("carrito");
+        cont.innerHTML = "";
+
+        let total = 0;
+
+        carrito.forEach((p, i) => {
+            total += p.precio;
+            cont.innerHTML += `
+                <div class="carrito-item">
+                    <img src="${p.imagen}" alt="${p.nombre}">
+                    <div class="carrito-detalles">
+                        <h3>${p.nombre}</h3>
+                        <p>Precio: Bs ${p.precio}</p>
+                    </div>
+                    <button class="btn" onclick="eliminar(${i})">Eliminar</button>
+                </div>
+            `;
+        });
+
+        document.getElementById("total").innerText = "Total: Bs " + total;
+    }
+
+    function eliminar(i) {
+        carrito.splice(i, 1);
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        mostrarCarrito();
+    }
+
+    function limpiarCarrito() {
+        localStorage.removeItem("carrito");
+        carrito = [];
+        mostrarCarrito();
+    }
+
+    function imprimirCarrito() {
+        window.print();
+    }
+
+    mostrarCarrito();
+</script>
+
+</body>
+</html>
+

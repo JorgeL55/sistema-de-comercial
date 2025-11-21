@@ -1,0 +1,18 @@
+{
+  "name": "tienda_mochilas",
+  "version": "1.0.0",
+  "description": "Sistema comercial tienda de mochilas - productos, categorias, clientes, usuarios, carrito, pedidos, inventario",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node init_db.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^8.2.0",
+    "express": "^4.18.2",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "bcryptjs": "^2.4.3",
+    "express-session": "^1.17.3"
+  }
+}
